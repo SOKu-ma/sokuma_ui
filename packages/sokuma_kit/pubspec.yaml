@@ -12,6 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   in_app_review: ^2.0.10
+  purchases_flutter: ">=10.9.1 <12.0.0"
 
 dev_dependencies:
   flutter_test:
