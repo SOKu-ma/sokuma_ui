@@ -91,6 +91,100 @@ void main() {
     });
   });
 
+  group('任意の条件', () {
+    ReviewPromptDecision evaluate(
+      ReviewPromptPolicy policy, {
+      ReviewPromptRecord record = const ReviewPromptRecord(),
+      DateTime? firstUsedAt,
+      DateTime? lastTroubleAt,
+      String? version,
+    }) => policy.evaluate(
+      record: record,
+      momentCount: 0,
+      now: _now,
+      firstUsedAt: firstUsedAt,
+      lastTroubleAt: lastTroubleAt,
+      version: version,
+    );
+    DateTime ago(Duration duration) => _now.subtract(duration);
+    const day = Duration(days: 1);
+    const second = Duration(seconds: 1);
+
+    test('使い始めてからの期間がたつまで頼まない', () {
+      const policy = ReviewPromptPolicy(
+        minMoments: 0,
+        cooldown: Duration.zero,
+        minAge: day,
+      );
+      expect(evaluate(policy), ReviewPromptDecision.tooEarly);
+      expect(
+        evaluate(policy, firstUsedAt: ago(day - second)),
+        ReviewPromptDecision.tooEarly,
+      );
+      expect(
+        evaluate(policy, firstUsedAt: ago(day)),
+        ReviewPromptDecision.allowed,
+      );
+    });
+
+    test('よくない体験の直後は頼まない', () {
+      const policy = ReviewPromptPolicy(
+        minMoments: 0,
+        cooldown: Duration.zero,
+        troubleWindow: day,
+      );
+      expect(evaluate(policy), ReviewPromptDecision.allowed);
+      expect(
+        evaluate(policy, lastTroubleAt: ago(day - second)),
+        ReviewPromptDecision.recentTrouble,
+      );
+      expect(
+        evaluate(policy, lastTroubleAt: _now.add(day)),
+        ReviewPromptDecision.recentTrouble,
+      );
+      expect(
+        evaluate(policy, lastTroubleAt: ago(day)),
+        ReviewPromptDecision.allowed,
+      );
+    });
+
+    test('同じ版では 1 回だけ頼む', () {
+      const policy = ReviewPromptPolicy(
+        minMoments: 0,
+        cooldown: Duration.zero,
+        oncePerVersion: true,
+      );
+      final record = const ReviewPromptRecord().requestedAt(
+        ago(day),
+        version: '1',
+      );
+      expect(evaluate(policy, version: '1'), ReviewPromptDecision.allowed);
+      expect(
+        evaluate(policy, record: record, version: '1'),
+        ReviewPromptDecision.sameVersion,
+      );
+      expect(
+        evaluate(policy, record: record, version: '2'),
+        ReviewPromptDecision.allowed,
+      );
+      expect(() => evaluate(policy), throwsArgumentError);
+    });
+
+    test('使わない条件の値は、渡しても判断に影響しない', () {
+      const policy = ReviewPromptPolicy(minMoments: 0, cooldown: Duration.zero);
+      expect(
+        evaluate(
+          policy,
+          record: const ReviewPromptRecord(lastRequestedVersion: '1'),
+          firstUsedAt: _now,
+          lastTroubleAt: _now,
+          version: '1',
+        ),
+        ReviewPromptDecision.allowed,
+      );
+    });
+  });
+
   group('ReviewPrompter', () {
     late _Store store;
     late _Requester requester;
@@ -124,6 +218,32 @@ void main() {
         ReviewPromptOutcome.notAllowed,
       );
       expect(requester.requests, 1);
+    });
+
+    test('渡した条件の値で判断し、頼んだ版を記録する', () async {
+      prompter = ReviewPrompter(
+        policy: const ReviewPromptPolicy(
+          minMoments: 0,
+          cooldown: Duration.zero,
+          minAge: Duration(days: 1),
+          troubleWindow: Duration(days: 1),
+          oncePerVersion: true,
+        ),
+        store: store,
+        requester: requester,
+        clock: () => _now,
+      );
+      Future<ReviewPromptOutcome> request({DateTime? trouble}) =>
+          prompter.maybeRequest(
+            momentCount: 0,
+            firstUsedAt: _now.subtract(const Duration(days: 2)),
+            lastTroubleAt: trouble,
+            version: '1',
+          );
+      expect(await request(trouble: _now), ReviewPromptOutcome.notAllowed);
+      expect(await request(), ReviewPromptOutcome.requested);
+      expect(store.record.lastRequestedVersion, '1');
+      expect(await request(), ReviewPromptOutcome.notAllowed);
     });
 
     test('頼めない端末では記録しない', () async {

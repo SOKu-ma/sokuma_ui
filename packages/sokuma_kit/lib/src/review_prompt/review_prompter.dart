@@ -55,8 +55,14 @@ class ReviewPrompter {
 
   bool _running = false;
 
-  /// [momentCount] は、アプリが数えた「よい体験」の回数。
-  Future<ReviewPromptOutcome> maybeRequest({required int momentCount}) async {
+  /// [momentCount] は、アプリが数えた「よい体験」の回数。ほかの引数は
+  /// [ReviewPromptPolicy.evaluate] と同じで、使う条件の分だけ渡す。
+  Future<ReviewPromptOutcome> maybeRequest({
+    required int momentCount,
+    DateTime? firstUsedAt,
+    DateTime? lastTroubleAt,
+    String? version,
+  }) async {
     if (_running) return ReviewPromptOutcome.busy;
     _running = true;
     try {
@@ -66,6 +72,9 @@ class ReviewPrompter {
         record: record,
         momentCount: momentCount,
         now: now,
+        firstUsedAt: firstUsedAt,
+        lastTroubleAt: lastTroubleAt,
+        version: version,
       );
       if (decision != ReviewPromptDecision.allowed) {
         return ReviewPromptOutcome.notAllowed;
@@ -74,7 +83,7 @@ class ReviewPrompter {
         return ReviewPromptOutcome.unavailable;
       }
       // 先に記録する。保存できない端末で、何度も頼み続けないようにするため。
-      await store.save(record.requestedAt(now));
+      await store.save(record.requestedAt(now, version: version));
       await requester.request();
       return ReviewPromptOutcome.requested;
     } catch (error, stackTrace) {

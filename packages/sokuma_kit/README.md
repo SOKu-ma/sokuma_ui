@@ -5,7 +5,7 @@
 
 | ライブラリ | 内容 |
 | --- | --- |
-| `review_prompt.dart` | レビューを頼む時期の判断（回数・間隔・上限）と、OS への依頼 |
+| `review_prompt.dart` | レビューを頼む時期の判断（回数・間隔・上限・使い始めてからの期間・版・直前の失敗）と、OS への依頼 |
 | `analytics.dart` | 計測イベントの送信口。送り先は差し替え可能 |
 | `billing.dart` | RevenueCat を使った課金の状態・購入・復元 |
 
@@ -43,6 +43,14 @@ final prompter = ReviewPrompter(
 
 await prompter.maybeRequest(momentCount: count);
 ```
+
+- 次の条件は、使うときだけ `ReviewPromptPolicy` に指定し、対応する値を `maybeRequest` に渡します。
+
+  | 条件 | 渡す値 |
+  | --- | --- |
+  | `minAge`: 使い始めてからの期間 | `firstUsedAt` |
+  | `troubleWindow`: 保存や通信の失敗などのあと、頼まない期間 | `lastTroubleAt` |
+  | `oncePerVersion`: 同じ版では 1 回だけ | `version` |
 
 - 例外は投げません。結果は `ReviewPromptOutcome`、失敗の内容は `onError` で受け取ります。
 - `requested` は OS に頼んだという意味で、画面が出たかどうかは分かりません。
