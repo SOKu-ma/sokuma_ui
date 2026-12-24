@@ -38,6 +38,8 @@ class _ExampleAppState extends State<ExampleApp> {
       theme: _theme(Brightness.light),
       darkTheme: _theme(Brightness.dark),
       themeMode: _themeMode,
+      builder: (context, child) =>
+          SkNumberKeyboardDone(label: '完了', child: child!),
       home: _Catalog(
         scheme: _scheme,
         themeMode: _themeMode,
@@ -70,6 +72,9 @@ class _CatalogState extends State<_Catalog> {
   String _view = 'list';
   bool _notify = true;
   bool _loading = false;
+  int _score = 3;
+  String _filter = '公式戦';
+  int _page = 0;
 
   Future<void> _showLoading() async {
     setState(() => _loading = true);
@@ -235,6 +240,68 @@ class _CatalogState extends State<_Catalog> {
                     },
                   ),
                 ],
+              ),
+              gap,
+              SkSectionHeader(
+                title: 'SkStepper',
+                trailing: SkStepper(
+                  valueText: '$_score',
+                  decrementTooltip: '得点を減らす',
+                  incrementTooltip: '得点を増やす',
+                  onDecrement: _score > 0
+                      ? () => setState(() => _score--)
+                      : null,
+                  onIncrement: _score < 99
+                      ? () => setState(() => _score++)
+                      : null,
+                ),
+              ),
+              gap,
+              const SkSectionHeader(title: 'SkOptionTile'),
+              SkPanel(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    for (final (name, count) in const [
+                      ('公式戦', '12'),
+                      ('練習試合', '8'),
+                      ('紅白戦', '3'),
+                    ])
+                      SkOptionTile(
+                        label: name,
+                        trailingText: count,
+                        selected: _filter == name,
+                        onTap: () => setState(() => _filter = name),
+                      ),
+                  ],
+                ),
+              ),
+              gap,
+              const SkSectionHeader(
+                title: 'SkPremiumBadge / SkPremiumButton',
+                trailing: SkPremiumBadge(),
+              ),
+              SkPremiumButton(
+                label: 'プレミアムを見る',
+                icon: Icons.workspace_premium,
+                onPressed: () {},
+              ),
+              const SizedBox(height: SkSpacing.sm),
+              SkPremiumButton(label: '処理中', loading: true, onPressed: () {}),
+              gap,
+              SkSectionHeader(
+                title: 'SkPageIndicator',
+                trailing: TextButton(
+                  onPressed: () => setState(() => _page = (_page + 1) % 3),
+                  child: const Text('次へ'),
+                ),
+              ),
+              Center(child: SkPageIndicator(count: 3, current: _page)),
+              gap,
+              const SkSectionHeader(title: 'SkNumberKeyboardDone（iOS のみ）'),
+              const TextField(
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: '背番号'),
               ),
               gap,
               const SkSectionHeader(title: 'SkEmptyState'),

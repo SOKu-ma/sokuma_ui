@@ -48,8 +48,13 @@
 | `showSkConfirmDialog` | はい／いいえの確認ダイアログ（destructive 対応） |
 | `SkSnackBar.show` | 積み上がらないスナックバー |
 | `SkLoadingOverlay` | 画面を覆う処理中表示 |
+| `SkStepper` | − と ＋ で値を増減。長押しで連続入力、値のタップにも対応 |
+| `SkOptionTile` | 絞り込みや選択シートに並べる、丸いチェック付きの行 |
+| `SkNumberKeyboardDone` | iOS の数字キーボードの上に「完了」を出す（`MaterialApp.builder` で包む） |
+| `SkPremiumBadge` / `SkPremiumButton` | 有料機能のゴールドのバッジと購入ボタン |
+| `SkPageIndicator` | オンボーディングなどの現在位置を示す点 |
 
-文言はすべて呼び出し側から渡します（パッケージ側では多言語化しません）。
+文言は呼び出し側から渡します（パッケージ側では多言語化しません。`SkPremiumBadge` の既定値「PRO」だけは例外）。
 
 公開名にはすべて `Sk` 接頭辞を付けています。アプリ側の `AppColors` や `AppTheme` などと
 名前が衝突しないので、`show` / `hide` なしでそのまま import できます。
@@ -68,7 +73,7 @@ dependencies:
   sokuma_ui:
     git:
       url: https://github.com/SOKu-ma/sokuma_ui.git
-      ref: v0.2.0 # タグで固定する
+      ref: v0.3.0 # タグで固定する
 ```
 
 ```dart
