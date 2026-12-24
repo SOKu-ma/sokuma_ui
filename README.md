@@ -48,8 +48,15 @@
 | `showSkConfirmDialog` | はい／いいえの確認ダイアログ（destructive 対応） |
 | `SkSnackBar.show` | 積み上がらないスナックバー |
 | `SkLoadingOverlay` | 画面を覆う処理中表示 |
+| `SkStepper` | − と ＋ で値を増減。長押しで連続入力、値のタップにも対応 |
+| `SkOptionTile` | 絞り込みや選択シートに並べる、丸いチェック付きの行 |
+| `SkNumberKeyboardDone` | iOS の数字キーボードの上に「完了」を出す（`MaterialApp.builder` で包む） |
+| `SkPremiumBadge` / `SkPremiumButton` | 有料機能のゴールドのバッジと購入ボタン |
+| `SkPageIndicator` | オンボーディングなどの現在位置を示す点 |
 
-文言はすべて呼び出し側から渡します（パッケージ側では多言語化しません）。
+`SkStepper` から下の 5 行は次の版（0.3.0）で入る部品で、`v0.2.0` のタグには含まれていません。
+
+文言は呼び出し側から渡します（パッケージ側では多言語化しません。`SkPremiumBadge` の既定値「PRO」だけは例外）。
 
 公開名にはすべて `Sk` 接頭辞を付けています。アプリ側の `AppColors` や `AppTheme` などと
 名前が衝突しないので、`show` / `hide` なしでそのまま import できます。
@@ -149,11 +156,14 @@ flutter run
 
 ## リリース手順
 
+タグは変更のたびには付けず、アプリに取り込むときにまとめて付けます。
+
 コミットの前に `tool/check_public_safe.sh` を流し、鍵や手元のパスなど公開してはいけない
 文字列が入っていないかを確かめます。
 
 1. `pubspec.yaml` の `version` と `CHANGELOG.md` を更新
-2. コミットして `git tag v<version>` → `git push --tags`
+2. README の導入例の `ref` を新しいタグに変え、次の版の部品についての注記を消す
+3. コミットして `git tag v<version>` → `git push --tags`
 
 ## License
 
