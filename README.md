@@ -54,8 +54,6 @@
 | `SkPremiumBadge` / `SkPremiumButton` | 有料機能のゴールドのバッジと購入ボタン |
 | `SkPageIndicator` | オンボーディングなどの現在位置を示す点 |
 
-`SkStepper` から下の 5 行は次の版（0.3.0）で入る部品で、`v0.2.0` のタグには含まれていません。
-
 文言は呼び出し側から渡します（パッケージ側では多言語化しません。`SkPremiumBadge` の既定値「PRO」だけは例外）。
 
 公開名にはすべて `Sk` 接頭辞を付けています。アプリ側の `AppColors` や `AppTheme` などと
@@ -75,7 +73,7 @@ dependencies:
   sokuma_ui:
     git:
       url: https://github.com/SOKu-ma/sokuma_ui.git
-      ref: v0.2.0 # タグで固定する
+      ref: v0.3.0 # タグで固定する
 ```
 
 ```dart
