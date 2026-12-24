@@ -1,0 +1,54 @@
+# PR のたびに、両パッケージの静的解析・テストと、公開前の検査を行う。
+#
+# 公開リポジトリでは標準のランナーが無料なので、ラベルなどの条件を付けずに動かす。
+# main への push では動かさない（公開用の pages.yml が別に動く）。
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  public-safe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      # 公開できない名前の一覧は git に入れないので、ここでは名前の検査だけ飛ぶ。
+      - run: tool/check_public_safe.sh
+
+  test:
+    name: test (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: sokuma_ui
+            directory: .
+            # packages/ は別の行で調べるので、ここでは含めない。
+            analyze: lib test example
+          - package: sokuma_kit
+            directory: packages/sokuma_kit
+            analyze: lib test
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.4
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-pub ${{ matrix.analyze }}
+      - run: flutter test --no-pub
