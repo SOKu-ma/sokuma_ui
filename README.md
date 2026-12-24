@@ -55,6 +55,11 @@
 公開名にはすべて `Sk` 接頭辞を付けています。アプリ側の `AppColors` や `AppTheme` などと
 名前が衝突しないので、`show` / `hide` なしでそのまま import できます。
 
+## 同じリポジトリのパッケージ
+
+画面を含まない共通機能（レビュー依頼・計測・課金）は、別パッケージの
+[sokuma_kit](packages/sokuma_kit/README.md) にあります。sokuma_ui だけを使うアプリには入りません。
+
 ## 導入方法（git 依存）
 
 アプリの `pubspec.yaml` に追加します。
@@ -139,6 +144,9 @@ flutter run
 ```
 
 ## リリース手順
+
+コミットの前に `tool/check_public_safe.sh` を流し、鍵や手元のパスなど公開してはいけない
+文字列が入っていないかを確かめます。
 
 1. `pubspec.yaml` の `version` と `CHANGELOG.md` を更新
 2. コミットして `git tag v<version>` → `git push --tags`

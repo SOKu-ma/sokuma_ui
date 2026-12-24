@@ -1,0 +1,20 @@
+name: sokuma_kit
+description: SOKu-ma の個人開発 Flutter アプリで共通利用する、画面を含まない機能（レビュー依頼・計測・課金）。
+version: 0.1.0
+repository: https://github.com/SOKu-ma/sokuma_ui
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_review: ^2.0.10
+  purchases_flutter: ">=10.9.1 <12.0.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
