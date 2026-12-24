@@ -42,7 +42,7 @@
 | `SkPanel` | 影なし・細い枠線の平らなカード。onTap 可 |
 | `SkEmptyState` | アイコン・タイトル・説明・ボタンの空状態 |
 | `SkPill` | 状態や件数を示す小さなラベル |
-| `SkSettingsSection` / `SkSettingsTile` | 設定画面のグループと行 |
+| `SkSettingsSection` / `SkSettingsTile` / `SkSettingsSwitchTile` | 設定画面のグループと行。1 行ずつ枠を付ける並べ方（`separated`）と、行全体で切り替わるスイッチ行にも対応 |
 | `SkMetricTile` | ラベル付きの数値（等幅数字） |
 | `SkSheetHandle` / `showSkBottomSheet` | シートの取っ手と、共通設定のモーダルシート |
 | `showSkConfirmDialog` | はい／いいえの確認ダイアログ（destructive 対応） |
@@ -73,7 +73,7 @@ dependencies:
   sokuma_ui:
     git:
       url: https://github.com/SOKu-ma/sokuma_ui.git
-      ref: v0.3.0 # タグで固定する
+      ref: v0.4.0 # タグで固定する
 ```
 
 ```dart

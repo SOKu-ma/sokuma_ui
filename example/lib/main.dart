@@ -199,6 +199,23 @@ class _CatalogState extends State<_Catalog> {
               ),
               gap,
               SkSettingsSection(
+                title: 'SkSettingsSection（separated）',
+                separated: true,
+                children: [
+                  SkSettingsTile(
+                    icon: Icons.description_outlined,
+                    title: '利用規約',
+                    onTap: () {},
+                  ),
+                  const SkSettingsTile(
+                    icon: Icons.info_outline,
+                    title: 'バージョン',
+                    value: '1.0.0',
+                  ),
+                ],
+              ),
+              gap,
+              SkSettingsSection(
                 title: 'SkSettingsSection',
                 footer: '設定行は SkSettingsTile で並べます。',
                 children: [
@@ -208,15 +225,13 @@ class _CatalogState extends State<_Catalog> {
                     value: widget.themeMode.name,
                     onTap: () {},
                   ),
-                  SkSettingsTile(
+                  SkSettingsSwitchTile(
                     icon: Icons.notifications_outlined,
                     iconColor: SkColors.warning,
                     title: '通知',
                     subtitle: '練習のリマインダー',
-                    trailing: Switch(
-                      value: _notify,
-                      onChanged: (v) => setState(() => _notify = v),
-                    ),
+                    value: _notify,
+                    onChanged: (v) => setState(() => _notify = v),
                   ),
                   SkSettingsTile(
                     icon: Icons.delete_outline,
