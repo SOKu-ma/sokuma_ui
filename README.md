@@ -54,6 +54,8 @@
 | `SkPremiumBadge` / `SkPremiumButton` | 有料機能のゴールドのバッジと購入ボタン |
 | `SkPageIndicator` | オンボーディングなどの現在位置を示す点 |
 
+`SkStepper` から下の 5 行は次の版（0.3.0）で入る部品で、`v0.2.0` のタグには含まれていません。
+
 文言は呼び出し側から渡します（パッケージ側では多言語化しません。`SkPremiumBadge` の既定値「PRO」だけは例外）。
 
 公開名にはすべて `Sk` 接頭辞を付けています。アプリ側の `AppColors` や `AppTheme` などと
@@ -73,7 +75,7 @@ dependencies:
   sokuma_ui:
     git:
       url: https://github.com/SOKu-ma/sokuma_ui.git
-      ref: v0.3.0 # タグで固定する
+      ref: v0.2.0 # タグで固定する
 ```
 
 ```dart
@@ -149,11 +151,14 @@ flutter run
 
 ## リリース手順
 
+タグは変更のたびには付けず、アプリに取り込むときにまとめて付けます。
+
 コミットの前に `tool/check_public_safe.sh` を流し、鍵や手元のパスなど公開してはいけない
 文字列が入っていないかを確かめます。
 
 1. `pubspec.yaml` の `version` と `CHANGELOG.md` を更新
-2. コミットして `git tag v<version>` → `git push --tags`
+2. README の導入例の `ref` を新しいタグに変え、次の版の部品についての注記を消す
+3. コミットして `git tag v<version>` → `git push --tags`
 
 ## License
 
