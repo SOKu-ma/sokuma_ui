@@ -46,6 +46,7 @@ check 'Google の API キー' -E -e 'AIza[0-9A-Za-z_-]{30,}'
 check 'Firebase のアプリ ID' -E -e '[0-9]+:[0-9]{6,}:(ios|android|web):[0-9a-f]{8,}'
 check '秘密鍵' -E -e '-----BEGIN [A-Z ]*PRIVATE KEY'
 check 'アクセストークン' -E -e '(^|[^A-Za-z0-9_])(sk_[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16})'
+check 'Apple の開発チーム ID' -E -e 'DEVELOPMENT_TEAM = "?[A-Z0-9]{10}'
 check '手元の絶対パス' -E -e '/[U]sers/[A-Za-z0-9._-]+'
 
 files="$(git ls-files | grep -E '(^|/)(google-services\.json|GoogleService-Info\.plist|firebase_options\.dart|key\.properties|\.env(\..+)?)$|\.(p8|p12|jks|keystore|mobileprovision)$' | grep -vE '\.example$')"
