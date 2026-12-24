@@ -7,7 +7,7 @@
 - **自分のアプリ用に育てているもの**です。汎用 UI ライブラリを目指してはおらず、
   部品は実際のアプリで必要になったものだけを追加します。
 - **破壊的変更がありえます。** バージョンが 1.0 未満のあいだは、マイナーバージョンでも
-  API が変わることがあります。利用する側では `ref` でタグを固定してください。
+  API が変わることがあります。利用する側では `ref` でコミットを固定してください。
 - pub.dev には公開していません。git 依存で利用します。
 
 ## 含まれるもの
@@ -73,7 +73,7 @@ dependencies:
   sokuma_ui:
     git:
       url: https://github.com/SOKu-ma/sokuma_ui.git
-      ref: v0.4.0 # タグで固定する
+      ref: b847f478183f9fc1fab5ce0696fc71f815c7c656 # main のコミットで固定する（0.4.0）
 ```
 
 ```dart
@@ -101,7 +101,7 @@ SkChoiceChip(
 );
 ```
 
-バージョンを上げるときは `ref` を新しいタグに変えて `flutter pub upgrade sokuma_ui` を実行します。
+バージョンを上げるときは `ref` を main の新しいコミットに変えて `flutter pub upgrade sokuma_ui` を実行します。
 
 ## ローカル開発（dependency_overrides）
 
@@ -127,8 +127,8 @@ sokuma_ui を手元で修正しながらアプリで確認したいときは、`
 
 3. `flutter pub get` を実行する。以後 sokuma_ui の変更がホットリロードで反映されます。
 
-4. 確認が終わったら sokuma_ui 側でコミット・タグ付けして push し、アプリ側は
-   `pubspec_overrides.yaml` を削除して `pubspec.yaml` の `ref` を新しいタグに更新します。
+4. 確認が終わったら sokuma_ui の変更を main にマージし、アプリ側は
+   `pubspec_overrides.yaml` を削除して `pubspec.yaml` の `ref` をそのコミットに更新します。
 
 `pubspec_overrides.yaml` はうっかりコミットしないよう、アプリ側の `.gitignore` に
 追加しておくのがおすすめです。`pubspec.yaml` に直接 `dependency_overrides:` を
@@ -154,14 +154,13 @@ flutter run
 
 ## リリース手順
 
-タグは変更のたびには付けず、アプリに取り込むときにまとめて付けます。
-
-コミットの前に `tool/check_public_safe.sh` を流し、鍵や手元のパスなど公開してはいけない
-文字列が入っていないかを確かめます。
+タグは付けません。アプリは main のコミットを `ref` で直接指定します。
 
 1. `pubspec.yaml` の `version` と `CHANGELOG.md` を更新
-2. README の導入例の `ref` を新しいタグに変え、次の版の部品についての注記を消す
-3. コミットして `git tag v<version>` → `git push --tags`
+2. `tool/check_public_safe.sh` を流し、鍵や手元のパスなど公開してはいけない文字列が
+   入っていないかを確かめる
+3. PR を作り、マージコミットで main に入れる（squash にすると、アプリが参照している
+   コミットが main から外れる）
 
 ## License
 
