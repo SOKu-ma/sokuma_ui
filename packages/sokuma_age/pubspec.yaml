@@ -1,0 +1,22 @@
+name: sokuma_age
+description: SOKu-ma の個人開発 Flutter アプリで共通利用する、OS から年齢層を受け取って 13 歳未満の人に機能を止める仕組み（画面を含まない）。
+version: 0.1.0
+repository: https://github.com/SOKu-ma/sokuma_ui
+publish_to: none
+
+environment:
+  # age_range_signals 0.11 が Flutter 3.47 / Dart 3.13 以上を求める。
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # OS（Apple・Google Play）に年齢層を聞く。個人の作者のパッケージなので版を固定する。
+  age_range_signals: 0.11.2
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
