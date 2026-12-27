@@ -42,6 +42,11 @@ jobs:
           - name: sokuma_kit
             directory: packages/sokuma_kit
             analyze: lib test
+          # age_range_signals が Flutter 3.47 以上を求めるので、アプリの開発で使っている版だけ。
+          - name: sokuma_age
+            directory: packages/sokuma_age
+            analyze: lib test
+            flutter: 3.47.4
     defaults:
       run:
         working-directory: ${{ matrix.directory }}

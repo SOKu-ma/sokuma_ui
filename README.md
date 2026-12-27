@@ -63,6 +63,8 @@
 
 画面を含まない共通機能（レビュー依頼・計測・課金）は、別パッケージの
 [sokuma_kit](packages/sokuma_kit/README.md) にあります。sokuma_ui だけを使うアプリには入りません。
+OS から年齢層を受け取り、13 歳未満の人に機能を止める仕組みは、
+[sokuma_age](packages/sokuma_age/README.md) にあります（Flutter 3.47 以上）。
 
 ## 導入方法（git 依存）
 
